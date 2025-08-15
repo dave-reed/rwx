@@ -1,0 +1,7 @@
+on:
+  dispatch:
+    - key: deploy-application
+      init:
+        commit-sha: ${{ event.git.sha }}
+        deployment-target: ${{ event.dispatch.params.deployment-target }}
+      params: [deployment-target]
